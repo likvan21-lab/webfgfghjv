@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+  <a class="navbar-brand" href="#">PhumDontrey</a>
+
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="menu">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="song.html">Songs</a></li>
+      <li class="nav-item"><a class="nav-link" href="artist.html">Artists</a></li>
+      <li class="nav-item"><a class="nav-link" href="album.html">Albums</a></li>
+      <li class="nav-item"><a class="nav-link" href="playlists.html">Playlists</a></li>
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero text-center text-white" 
+  style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('image/banne.webp') center/cover no-repeat; 
+         padding: 120px 20px;">
+  <div class="hero-content">
+    <h1>PhumDontrey</h1>
+    <p>Where music lives | ភូមិដែលបាំងភ្លេង</p>
+    <a href="song.html" class="btn btn-warning btn-lg">Explore Music</a>
+  </div>
+</section>
+
+<!-- FEATURED SECTION -->
+<div class="container my-5">
+  
+  <!-- COLLAPSIBLE SECTION FOR FEATURED -->
+  <div class="collapsible-section">
+    <div class="collapsible-header" onclick="toggleCollapse(this)">
+      <span>Featured</span>
+      <span class="collapse-icon">▼</span>
+    </div>
+    
+    <div class="collapsible-content">
+      <h2 class="text-center mb-4">Featured</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card">
+            <img src="image/banner1.jpg" class="card-img-top2">
+            <div class="card-body text-center">
+              <h5>Rap</h5>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card">
+            <img src="image/banner2.jpg" class="card-img-top2">
+            <div class="card-body text-center">
+              <h5>Pop sad</h5>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card">
+            <img src="image/banner3.jpg" class="card-img-top2">
+            <div class="card-body text-center">
+              <h5>Random</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- END COLLAPSIBLE SECTION -->
+
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center p-3">
+  © 2025 PhumDontrey | Cambodia
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Collapsible functionality -->
+<script>
+// Replace the existing collapsible script with this one
+
+function toggleCollapse(header) {
+    header.classList.toggle('active');
+    const content = header.nextElementSibling;
+    content.classList.toggle('active');
+}
+
+// AUTO-OPEN: Sections start OPEN on both mobile and desktop
+window.addEventListener('load', function() {
+    // Open all sections by default
+    const allContents = document.querySelectorAll('.collapsible-content');
+    allContents.forEach(content => {
+        content.classList.add('active');
+    });
+    
+    const allHeaders = document.querySelectorAll('.collapsible-header');
+    allHeaders.forEach(header => {
+        header.classList.add('active');
+    });
+});
+
+// Keep sections open when resizing
+window.addEventListener('resize', function() {
+    const allContents = document.querySelectorAll('.collapsible-content');
+    allContents.forEach(content => {
+        content.classList.add('active');
+    });
+});
+</script>
+
+</body>
+</html>

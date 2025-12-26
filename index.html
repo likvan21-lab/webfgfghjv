@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Login | PhumDontrey</title>
+
+  <!-- Open Graph (Link Preview) -->
+  <meta property="og:title" content="PhumDontrey – Cambodian Music">
+  <meta property="og:description" content="Enjoy Cambodian music with a clean and fun experience.">
+  <meta property="og:image" content="image/logo.jpg">
+  <meta property="og:url" content="https://PhumDontrey.com/login.html">
+  <meta property="og:type" content="website">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Fade classes */
+    .fade-out {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .fade-in {
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+    /* Hide home initially */
+    #homeSection {
+      display: none;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN SECTION -->
+<div id="loginSection" class="login-container">
+  <form id="myForm">
+      <div class="logo">
+          <img src="image/logo.jpg" alt="logo" class="profile">
+      </div>
+      <div class="form-group">
+          <input type="text" id="username" name="username" required>
+          <label for="username">Username</label>
+      </div>
+
+      <div class="form-group">
+          <input type="password" id="password" name="password" required>
+          <label for="password">Password</label>
+      </div>
+
+      <button type="submit" id="loginBtn">Login</button>
+  </form>
+</div>
+
+<!-- HOME SECTION -->
+<div id="homeSection">
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+    <a class="navbar-brand" href="#">PhumDontrey</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="song.html">Songs</a></li>
+        <li class="nav-item"><a class="nav-link" href="artist.html">Artists</a></li>
+        <li class="nav-item"><a class="nav-link" href="album.html">Albums</a></li>
+        <li class="nav-item"><a class="nav-link" href="playlists.html">Playlists</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero text-center text-white">
+    <div class="hero-content">
+      <h1>Feel the Music</h1>
+      <p>Listen to your favorite songs anytime</p>
+      <a href="song.html" class="btn btn-warning">Explore Music</a>
+    </div>
+  </section>
+
+  <!-- FEATURED SECTION -->
+  <div class="container my-5">
+    <h2 class="text-center mb-4">Featured</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card">
+          <img src="image/banner1.jpg" class="card-img-top2">
+          <div class="card-body text-center">
+            <h5>Rap</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="image/banner2.jpg" class="card-img-top2">
+          <div class="card-body text-center">
+            <h5>Pop sad</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="image/banner3.jpg" class="card-img-top2">
+          <div class="card-body text-center">
+            <h5>Random</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center p-3">
+    © 2025 PhumDontrey | Cambodia
+  </footer>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Login fade-out and Home fade-in
+  const loginBtn = document.getElementById("loginBtn");
+  const loginSection = document.getElementById("loginSection");
+  const homeSection = document.getElementById("homeSection");
+
+  loginBtn.addEventListener("click", function(e) {
+    e.preventDefault(); // prevent default form submit
+
+    // Fade out login
+    loginSection.style.transition = "opacity 0.5s";
+    loginSection.style.opacity = 0;
+    setTimeout(() => {
+      loginSection.style.display = "none";
+
+      // Show home section with fade-in
+      homeSection.style.display = "block";
+      homeSection.style.transition = "opacity 0.5s";
+      setTimeout(() => homeSection.style.opacity = 1, 50);
+    }, 500);
+  });
+</script>
+
+</body>
+</html>

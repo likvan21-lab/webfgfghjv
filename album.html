@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Albums</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+  <a class="navbar-brand" href="#">PhumDontrey</a>
+  <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="song.html">Songs</a></li>
+    <li class="nav-item"><a class="nav-link" href="artist.html">Artists</a></li>
+    <li class="nav-item"><a class="nav-link active" href="album.html">Albums</a></li>
+    <li class="nav-item"><a class="nav-link" href="playlists.html">Playlists</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<div class="container my-5">
+  
+  <!-- COLLAPSIBLE SECTION FOR ALBUMS -->
+  <div class="collapsible-section">
+    <div class="collapsible-header" onclick="toggleCollapse(this)">
+      <span>Top Albums</span>
+      <span class="collapse-icon">▼</span>
+    </div>
+    
+    <div class="collapsible-content">
+      <h2 class="text-center mb-4">Top Albums</h2>
+
+      <div class="row g-4">
+
+        <!-- Album 1 -->
+        <div class="col-md-3">
+          <div class="card album-card">
+            <img src="image/skull.jpg" class="card-img-top" alt="Album One">
+            <div class="card-body text-center">
+              <h5>Skull The Album</h5>
+              <p>2019</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Album 2 -->
+        <div class="col-md-3">
+          <div class="card album-card">
+            <img src="image/silent.jpg" class="card-img-top" alt="Album Three">
+            <div class="card-body text-center">
+              <h5>Silent Pain The Album</h5>
+              <p>2024</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Album 3 -->
+        <div class="col-md-3">
+          <div class="card album-card">
+            <img src="image/Vandaalbum2.webp" class="card-img-top" alt="Album Two">
+            <div class="card-body text-center">
+              <h5>Treyvisai Triology</h5>
+              <p>2025</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Album 4 -->
+        <div class="col-md-3">
+          <div class="card album-card">
+            <img src="image/Over and Done.jpg" class="card-img-top" alt="Album Four">
+            <div class="card-body text-center">
+              <h5>Over and Done</h5>
+              <p>2025</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- END COLLAPSIBLE SECTION -->
+
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center p-3">
+ © 2025 PhumDontrey | Cambodia
+</footer>
+
+<!-- Collapsible functionality -->
+<script>
+// Replace the existing collapsible script with this one
+
+function toggleCollapse(header) {
+    header.classList.toggle('active');
+    const content = header.nextElementSibling;
+    content.classList.toggle('active');
+}
+
+// AUTO-OPEN: Sections start OPEN on both mobile and desktop
+window.addEventListener('load', function() {
+    // Open all sections by default
+    const allContents = document.querySelectorAll('.collapsible-content');
+    allContents.forEach(content => {
+        content.classList.add('active');
+    });
+    
+    const allHeaders = document.querySelectorAll('.collapsible-header');
+    allHeaders.forEach(header => {
+        header.classList.add('active');
+    });
+});
+
+// Keep sections open when resizing
+window.addEventListener('resize', function() {
+    const allContents = document.querySelectorAll('.collapsible-content');
+    allContents.forEach(content => {
+        content.classList.add('active');
+    });
+});
+</script>
+
+</body>
+</html>

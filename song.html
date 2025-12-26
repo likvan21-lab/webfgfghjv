@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Songs</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+  <a class="navbar-brand" href="#">PhumDontrey</a>
+  <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+    <li class="nav-item"><a class="nav-link active" href="song.html">Songs</a></li>
+    <li class="nav-item"><a class="nav-link" href="artist.html">Artists</a></li>
+    <li class="nav-item"><a class="nav-link" href="album.html">Albums</a></li>
+    <li class="nav-item"><a class="nav-link" href="playlists.html">Playlists</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<div class="container my-5">
+  
+  <!-- COLLAPSIBLE SECTION FOR SONGS -->
+  <div class="collapsible-section">
+    <div class="collapsible-header" onclick="toggleCollapse(this)">
+      <span>Trending Songs</span>
+      <span class="collapse-icon">▼</span>
+    </div>
+    
+    <div class="collapsible-content">
+      <h2 class="text-center mb-4">Trending Songs</h2>
+
+      <div class="row g-4">
+
+        <!-- SONG 1 -->
+        <div class="col-md-4">
+          <div class="card song-card" onclick="playSong('Music/vannda.mp3','ចោរ (Thief) - Vannda')">
+            <img src="image/theif2.jpg" class="card-img-top" alt="Vannda - Thief">
+            <div class="card-body text-center">
+              <h5>ចោរ (Thief)</h5>
+              <p>Vannda</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SONG 2 -->
+        <div class="col-md-4">
+          <div class="card song-card" onclick="playSong('Music/suly.mp3','មួយអាទិត្យប្រាំពីរថ្ងៃ - Suly Pheng')">
+            <img src="image/7dperweek.jpg" class="card-img-top" alt="Suly Pheng">
+            <div class="card-body text-center">
+              <h5>មួយអាទិត្យប្រាំពីរថ្ងៃ</h5>
+              <p>Suly Pheng</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SONG 3 -->
+        <div class="col-md-4">
+          <div class="card song-card" onclick="playSong('Music/shake.mp3','អង្រួន-Shake - The Weakend')">
+            <img src="image/shake.jpg" class="card-img-top" alt="The Weakend">
+            <div class="card-body text-center">
+              <h5>អង្រួន-Shake</h5>
+              <p>The Weakend</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- END COLLAPSIBLE SECTION -->
+
+  <!-- PLAYER -->
+  <div class="player mt-5 text-center">
+    <h4 id="nowPlaying">Select a song</h4>
+    <audio id="audioPlayer" controls>
+      <source id="audioSource" src="" type="audio/mpeg">
+      Your browser does not support audio.
+    </audio>
+  </div>
+</div>
+
+<!-- Original song.js -->
+<script src="js/song.js"></script>
+
+<!-- Collapsible functionality -->
+<script>
+// Replace the existing collapsible script with this one
+
+function toggleCollapse(header) {
+    header.classList.toggle('active');
+    const content = header.nextElementSibling;
+    content.classList.toggle('active');
+}
+
+// AUTO-OPEN: Sections start OPEN on both mobile and desktop
+window.addEventListener('load', function() {
+    // Open all sections by default
+    const allContents = document.querySelectorAll('.collapsible-content');
+    allContents.forEach(content => {
+        content.classList.add('active');
+    });
+    
+    const allHeaders = document.querySelectorAll('.collapsible-header');
+    allHeaders.forEach(header => {
+        header.classList.add('active');
+    });
+});
+
+// Keep sections open when resizing
+window.addEventListener('resize', function() {
+    const allContents = document.querySelectorAll('.collapsible-content');
+    allContents.forEach(content => {
+        content.classList.add('active');
+    });
+});
+</script>
+
+</body>
+</html>

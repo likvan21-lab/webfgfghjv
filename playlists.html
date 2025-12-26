@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playlists</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Network banner under navbar */
+    #networkBanner {
+      position: relative;
+      width: 100%;
+      z-index: 1050;
+      transition: opacity 0.5s ease;
+      opacity: 0;
+    }
+
+    #networkBanner.show {
+      opacity: 1;
+    }
+
+    /* Playlist card images */
+    .card-img-top1 {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      object-position: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+  <a class="navbar-brand" href="#">PhumDontrey</a>
+  <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="song.html">Songs</a></li>
+    <li class="nav-item"><a class="nav-link" href="artist.html">Artists</a></li>
+    <li class="nav-item"><a class="nav-link" href="album.html">Albums</a></li>
+    <li class="nav-item"><a class="nav-link active" href="playlists.html">Playlists</a></li>
+    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<!-- NETWORK BANNER -->
+<div id="networkBanner" class="alert alert-danger text-center" role="alert">
+  ⚠️ Your network disconnected
+</div>
+
+<div class="container my-5">
+  
+  <!-- COLLAPSIBLE SECTION FOR PLAYLISTS -->
+  <div class="collapsible-section">
+    <div class="collapsible-header" onclick="toggleCollapse(this)">
+      <span> Playlists</span>
+      <span class="collapse-icon">▼</span>
+    </div>
+    
+    <div class="collapsible-content">
+      <h2 class="text-center mb-4">Playlists</h2>
+
+      <div class="row g-4">
+
+        <!-- Playlist 1 -->
+        <div class="col-md-4">
+          <div class="card playlist-card">
+            <img src="image/playlistvanda.jpg" class="card-img-top1" alt="Chill Vibes">
+            <div class="card-body text-center">
+              <h5>Chill Vibes</h5>
+              <p>Relax & Focus</p>
+              <button class="btn btn-warning btn-sm playAllBtn">Play All</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Playlist 2 -->
+        <div class="col-md-4">
+          <div class="card playlist-card">
+            <img src="image/playlistvsulyjpg.jpg" class="card-img-top1" alt="Workout Hits">
+            <div class="card-body text-center">
+              <h5>Workout Hits</h5>
+              <p>Get Energized</p>
+              <button class="btn btn-warning btn-sm playAllBtn">Play All</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Playlist 3 -->
+        <div class="col-md-4">
+          <div class="card playlist-card">
+            <img src="image/playlistjpg.jpg" class="card-img-top1" alt="Study Music">
+            <div class="card-body text-center">
+              <h5>Study Music</h5>
+              <p>Focus & Learn</p>
+              <button class="btn btn-warning btn-sm playAllBtn">Play All</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- END COLLAPSIBLE SECTION -->
+
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center p-3">
+  © 2025 PhumDontrey | Cambodia
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Original network banner JS -->
+<script>
+  const playAllBtns = document.querySelectorAll(".playAllBtn");
+  const networkBanner = document.getElementById("networkBanner");
+
+  if (playAllBtns.length && networkBanner) {
+    playAllBtns.forEach(btn => {
+      btn.addEventListener("click", function() {
+        networkBanner.classList.add("show");
+
+        setTimeout(() => {
+          networkBanner.classList.remove("show");
+        }, 3000);
+      });
+    });
+  }
+</script>
+
+<!-- Collapsible functionality -->
+<script>
+// Replace the existing collapsible script with this one
+
+function toggleCollapse(header) {
+    header.classList.toggle('active');
+    const content = header.nextElementSibling;
+    content.classList.toggle('active');
+}
+
+// AUTO-OPEN: Sections start OPEN on both mobile and desktop
+window.addEventListener('load', function() {
+    // Open all sections by default
+    const allContents = document.querySelectorAll('.collapsible-content');
+    allContents.forEach(content => {
+        content.classList.add('active');
+    });
+    
+    const allHeaders = document.querySelectorAll('.collapsible-header');
+    allHeaders.forEach(header => {
+        header.classList.add('active');
+    });
+});
+
+// Keep sections open when resizing
+window.addEventListener('resize', function() {
+    const allContents = document.querySelectorAll('.collapsible-content');
+    allContents.forEach(content => {
+        content.classList.add('active');
+    });
+});
+</script>
+
+</body>
+</html>
